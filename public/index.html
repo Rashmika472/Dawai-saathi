@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dawai Saathi - Voice Medicine Companion</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Dawai Saathi <span>మందుల తోడు · दवाई साथी</span></h1>
+  <nav>
+    <button id="tab-elder" class="tab active">Elder</button>
+    <button id="tab-family" class="tab">Family</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ELDER SCREEN -->
+  <section id="elder" class="screen">
+    <div id="next-dose" class="next-dose"></div>
+    <button id="mic" class="mic" aria-label="Tap and speak">
+      <span class="mic-icon">🎤</span>
+      <span id="mic-label">Tap and speak</span>
+    </button>
+    <div id="spoken" class="spoken" aria-live="polite">Tap the microphone and ask: "Which tablet is for sugar?"</div>
+    <div id="confirm-buttons" class="row hidden">
+      <button id="btn-yes" class="big good">Yes / हाँ / అవును</button>
+      <button id="btn-no" class="big bad">No / नहीं / కాదు</button>
+    </div>
+    <div id="fallback-buttons" class="row hidden"></div>
+    <div class="row">
+      <label class="lang">Language
+        <select id="lang">
+          <option value="en-IN">English</option>
+          <option value="hi-IN">हिन्दी</option>
+          <option value="te-IN">తెలుగు</option>
+        </select>
+      </label>
+      <button id="btn-test-reminder" class="small">Play reminder now</button>
+    </div>
+    <p id="support-note" class="note hidden"></p>
+    <details class="typebox">
+      <summary>No microphone? Type a sentence to test</summary>
+      <form id="type-form">
+        <input id="type-input" placeholder='e.g. "which tablet is for sugar" or "did I take my morning dose"'>
+        <button class="small">Send</button>
+      </form>
+    </details>
+  </section>
+
+  <!-- FAMILY SCREEN -->
+  <section id="family" class="screen hidden">
+    <h2>Medicine list</h2>
+    <form id="med-form" class="card">
+      <div class="grid">
+        <label>Name <input id="m-name" required placeholder="Telmisartan 40 mg"></label>
+        <label>Purpose
+          <select id="m-purpose">
+            <option>sugar</option><option>blood pressure</option><option>cholesterol</option><option>heart</option><option>other</option>
+          </select>
+        </label>
+        <label>Colour &amp; shape <input id="m-look" placeholder="white round"></label>
+        <label>Times (24h, comma separated) <input id="m-times" required placeholder="08:00, 20:00"></label>
+        <label>Food
+          <select id="m-food"><option value="after food">after food</option><option value="before food">before food</option><option value="any time">any time</option></select>
+        </label>
+        <label>Tablets left <input id="m-count" type="number" min="0" value="30"></label>
+      </div>
+      <button class="small">Add medicine</button>
+    </form>
+    <div id="med-list"></div>
+
+    <h2>Alerts for family</h2>
+    <div id="alerts" class="card"></div>
+
+    <h2>Dose log (today)</h2>
+    <div id="log" class="card"></div>
+    <button id="btn-reset" class="small bad">Reset demo data</button>
+  </section>
+</main>
+
+<script src="i18n.js"></script>
+<script src="store.js"></script>
+<script src="intents.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+services:
+  dawai-saathi:
+    image: nginx:1.27-alpine
+    container_name: dawai-saathi
+    ports:
+      - "3000:80"
+    volumes:
+      - ./public:/usr/share/nginx/html:ro
+    restart: unless-stopped

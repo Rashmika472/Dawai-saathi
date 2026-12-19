@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif;
+    background-color: #FAF9F6;
+    color: #111827;
+  }
+}
+
+.font-editorial {
+  font-family: "Newsreader", Georgia, serif;
+}
